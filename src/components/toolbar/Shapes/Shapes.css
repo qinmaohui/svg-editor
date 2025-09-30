@@ -1,0 +1,186 @@
+:host {
+  /* 主题与基础变量（与 Move/Pen 对齐） */
+  --figma-purple: #9747ff;
+  --figma-purple-weak: #f2e8ff;
+
+  --tool-fg: #1f1f1f;
+  --tool-fg-weak: #5a5a5a;
+  --tool-bg: #ffffff;
+  --tool-bg-hover: #f5f5f7;
+  --tool-border: rgba(0, 0, 0, 0.08);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --shadow-strong: 0 4px 16px rgba(0, 0, 0, 0.12);
+
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  align-self: stretch;
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    'Helvetica Neue',
+    Arial;
+}
+
+.shapes-tool-container {
+  position: relative;
+}
+
+/* 主按钮：图标 + 小箭头（仅图标，无文字） */
+.shapes-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  /* 铺满侧栏宽度 */
+  width: 100%;
+  height: 40px;
+  padding: 0 6px 0 8px;
+  box-sizing: border-box;
+
+  border: 1px solid var(--tool-border);
+  border-radius: 10px;
+  background: var(--tool-bg);
+  color: var(--tool-fg-weak);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+
+  transition:
+    background-color 120ms ease,
+    color 120ms ease,
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    transform 80ms ease;
+
+  /* 彻底杜绝外部 ::after 文本注入 */
+  font-size: 0;
+  line-height: 0;
+}
+
+.shapes-tool:hover {
+  background: var(--press-bg) !important;
+  border-color: #cab7fc !important;
+  box-shadow:
+    0 0 0 3px #d5c7fb,
+    0 1px 3px rgba(0, 0, 0, 0.12) !important; /* 底部小阴影 */
+}
+.shapes-tool:active {
+  transform: translateY(0.5px);
+}
+
+/* 选中态：提高优先级并加 fallback，确保可见 */
+:host .shapes-tool.active {
+  background: var(--press-bg) !important;
+  border-color: #cab7fc !important;
+  box-shadow:
+    0 0 0 3px #d5c7fb,
+    0 1px 3px rgba(0, 0, 0, 0.12) !important; /* 底部小阴影 */
+}
+@supports (color: color-mix(in oklab, white, black)) {
+  :host .shapes-tool.active {
+    box-shadow:
+      0 0 0 2px color-mix(in oklab, var(--figma-purple) 24%, transparent),
+      var(--shadow);
+  }
+}
+
+/* 图标尺寸 */
+.shapes-tool .icon {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+/* 下拉箭头按钮 */
+.dropdown-arrow-btn {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  margin-left: auto; /* 让箭头贴右侧 */
+  border: none;
+  background: transparent;
+  color: currentColor;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+.dropdown-arrow-btn:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+.dropdown-arrow-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* 下拉菜单 */
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  display: grid;
+  grid-auto-flow: row;
+  gap: 6px;
+  padding: 8px;
+  min-width: 120px;
+
+  background: var(--tool-bg);
+  border: 1px solid var(--tool-border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-strong);
+  z-index: 10;
+}
+
+/* 仅图标的菜单项 */
+.dropdown-item {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--tool-fg-weak);
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease,
+    border-color 120ms ease;
+}
+.dropdown-item:hover {
+  background: var(--press-bg) !important;
+  border-color: #cab7fc !important;
+  box-shadow:
+    0 0 0 3px #d5c7fb,
+    0 1px 3px rgba(0, 0, 0, 0.12) !important; /* 底部小阴影 */
+}
+.dropdown-item.selected {
+  background: var(--press-bg) !important;
+  border-color: #cab7fc !important;
+  box-shadow:
+    0 0 0 3px #d5c7fb,
+    0 1px 3px rgba(0, 0, 0, 0.12) !important; /* 底部小阴影 */
+}
+.dropdown-item svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+/* 暗色模式 */
+@media (prefers-color-scheme: dark) {
+  :host {
+    --tool-bg: #2a2a2a;
+    --tool-bg-hover: #343434;
+    --tool-border: rgba(255, 255, 255, 0.08);
+    --tool-fg: #f5f5f5;
+    --tool-fg-weak: #c8c8c8;
+    --figma-purple-weak: #2b1c42; /* 稳定的暗色淡紫 */
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+    --shadow-strong: 0 10px 30px rgba(0, 0, 0, 0.55);
+  }
+}

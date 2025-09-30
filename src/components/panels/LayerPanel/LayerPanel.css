@@ -1,0 +1,593 @@
+/* Shadow DOM 下的变量 */
+:host {
+  --figma-purple: #9747ff;
+
+  --press-bg: #fff;
+  --press-border: var(--figma-purple);
+}
+
+/* 非 Shadow DOM 的兜底 */
+.layers-container {
+  --figma-purple: #9747ff;
+  --press-bg: #fff;
+  --press-border: var(--figma-purple);
+  --glow-tight: rgba(151, 71, 255, 0.28);
+  --glow-soft: rgba(151, 71, 255, 0.16);
+  --glow-shadow: rgba(17, 24, 39, 0.05);
+}
+
+/* ===== 容器 ===== */
+.layers-container {
+  flex: 1;
+  min-width: 260px;
+  background: #fff;
+  border-left: 1px solid #e5e7eb;
+  border-radius: 0;
+  box-shadow: none;
+  font-family:
+    ui-sans-serif,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ===== 头部 / 列表 / 项 ===== */
+.layers-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid #f1f2f5;
+  background: #fafbff;
+}
+.layers-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #2f2a45;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.menu-button {
+  padding: 4px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.menu-button:hover {
+  background: #f3f0ff;
+}
+.menu-icon {
+  width: 16px;
+  height: 16px;
+  color: #6b7280;
+}
+
+.layers-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px 0;
+}
+
+.layer-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+  position: relative;
+  border-radius: 8px;
+}
+.layer-item:hover {
+  background: #f7f2ff;
+}
+.layer-item.selected {
+  background: #f7f2ff;
+  box-shadow: inset 0 0 0 1.5px #c5b3ea;
+}
+.layer-item.locked {
+  opacity: 0.6;
+}
+.layer-item.hidden {
+  opacity: 0.4;
+}
+.layer-item.selected::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--figma-purple);
+}
+
+.layer-content {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 8px;
+}
+.expand-button {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border: none;
+  background: transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.expand-button:hover {
+  background: #f3f0ff;
+}
+.expand-icon {
+  width: 12px;
+  height: 12px;
+  color: #6b7280;
+  transition: transform 0.2s;
+}
+.expand-icon.expanded {
+  transform: rotate(90deg);
+}
+
+.layer-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: #6b7280;
+}
+.layer-icon.group {
+  color: #4b5563;
+}
+.layer-item:hover .layer-icon {
+  color: #8f4bff;
+}
+
+.layer-name {
+  font-size: 13px;
+  color: #2f2a45;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  font-weight: 500;
+}
+.layer-name.group {
+  color: #111827;
+  font-weight: 600;
+}
+.layer-count {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.layer-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.layer-item:hover .layer-controls {
+  opacity: 1;
+}
+
+/* ===== SVG 统一：用 currentColor 绘制 ===== */
+svg {
+  display: inline-block;
+}
+.btn-basic svg,
+.btn-icon svg,
+.align-actions button svg,
+.control-button svg,
+.lt-chip svg,
+.layer-thumbnail-icon,
+.expand-icon,
+.menu-icon {
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ===== 控制按钮 ===== */
+.control-button {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border: 1px solid transparent;
+  background: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    color 0.12s,
+    border-color 0.12s,
+    box-shadow 0.14s,
+    filter 0.14s,
+    transform 0.12s;
+  color: #6b7280;
+  outline: 1px solid transparent;
+}
+.control-icon {
+  width: 14px;
+  height: 14px;
+  color: inherit;
+}
+
+.children-container {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s;
+}
+.children-container.expanded {
+  max-height: 800px;
+}
+
+.indent-1 {
+  padding-left: 20px;
+}
+.indent-2 {
+  padding-left: 40px;
+}
+.indent-3 {
+  padding-left: 60px;
+}
+.indent-4 {
+  padding-left: 80px;
+}
+.indent-5 {
+  padding-left: 100px;
+}
+.indent-6 {
+  padding-left: 120px;
+}
+
+/* ===== 对齐按钮网格 ===== */
+.align-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 8px;
+}
+.align-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #374151;
+  padding: 8px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    color 0.12s,
+    border-color 0.12s,
+    box-shadow 0.14s,
+    filter 0.14s,
+    transform 0.12s;
+  outline: 1px solid transparent;
+}
+
+/* ===== Panel skeleton ===== */
+.panel-head {
+  background: #fafbfc;
+  border-bottom: 1px solid #edf2f7;
+  padding: 8px 12px;
+}
+.panel-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f2937;
+}
+.panel-body {
+  padding: 12px;
+}
+.row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 8px 0 10px;
+}
+.row.wrap {
+  align-items: center;
+}
+
+/* ===== 输入控件 ===== */
+.input,
+.select {
+  padding: 8px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 12px;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+/* ===== 基础按钮 ===== */
+.btn-basic,
+.btn-primary {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  color: #374151;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    color 0.12s,
+    border-color 0.12s,
+    box-shadow 0.14s,
+    filter 0.14s,
+    transform 0.12s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1;
+  user-select: none;
+  box-shadow: 0 1px 2px var(--glow-shadow);
+  outline: 1px solid transparent;
+}
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ===== 精致荧光：Hover / Active / Pressed ===== */
+/* 轻描边 + 很薄的贴边柔光 + 微弱外扩光 */
+.btn-basic:hover,
+.btn-primary:hover,
+.align-actions button:hover,
+.control-button:hover,
+.btn-basic:is(:active, .is-pressed, [aria-pressed='true'], [data-active='1']),
+.btn-primary:is(:active, .is-pressed, [aria-pressed='true'], [data-active='1']),
+.align-actions button:is(:active, .is-pressed, [aria-pressed='true'], [data-active='1']),
+.control-button:is(:active, .is-pressed, [aria-pressed='true'], [data-active='1']) {
+  background: var(--press-bg) !important;
+  border-color: #cab7fc !important;
+  box-shadow:
+    0 0 0 3px#d5c7fb,
+    0 1px 3px rgba(0, 0, 0, 0.12) !important; /* 底部小阴影 */
+
+  /* 再加一层非常低的 drop-shadow，避免被 overflow 裁剪 */
+  filter: drop-shadow(0 2px 6px var(--glow-soft)) !important;
+}
+
+/* 轻微下压手感 */
+.btn-basic:is(:active, .is-pressed, [aria-pressed='true'], [data-active='1']),
+.btn-primary:is(:active, .is-pressed, [aria-pressed='true'], [data-active='1']),
+.align-actions button:is(:active, .is-pressed, [aria-pressed='true'], [data-active='1']),
+.control-button:is(:active, .is-pressed, [aria-pressed='true'], [data-active='1']) {
+  transform: translateY(0.5px);
+}
+
+/* 无边框控件在 hover/active 时显出 1px 描边 */
+.control-button:hover,
+.control-button:is(:active, .is-pressed, [aria-pressed='true'], [data-active='1']) {
+  border-width: 1px !important;
+}
+
+/* =========================
+   纯图标 Tabs（仅灰色底条，无紫色高光）
+   ========================= */
+.lt-tabs {
+  display: inline-flex;
+  align-self: flex-start;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f8fafc;
+  padding: 0;
+  margin: 0;
+  gap: 0;
+  flex-shrink: 0;
+  max-width: fit-content;
+}
+.lt-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 40px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #6b7280;
+  cursor: pointer;
+  position: relative;
+  transition:
+    background 0.12s,
+    color 0.12s,
+    transform 0.12s;
+  outline: 1px solid transparent;
+}
+.lt-chip:hover {
+  background: #f3f4f6;
+  color: #374151;
+  border-color: transparent;
+  box-shadow: none;
+  filter: none;
+}
+.lt-chip.is-active {
+  background: #fff;
+  color: #1f2937;
+  border-color: transparent;
+  box-shadow: none;
+  font-weight: 600;
+}
+.lt-chip.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: #64748b;
+}
+.lt-chip:is(:active, .is-pressed, [aria-pressed='true'], [data-active='1']) {
+  background: #fff;
+  border-color: transparent !important;
+  color: #1f2937;
+  box-shadow: none !important;
+  transform: none;
+  filter: none !important;
+}
+.lt-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.lt-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 仅屏幕阅读器可见文本 */
+.lt-sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+/* 垂直滚动：放进任何需要竖向滚动的容器 */
+.scroll-y {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-height: 0; /* 作为 flex 子项时防止被撑爆 */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 水平滚动：适合 tabs/工具条等横向内容 */
+.scroll-x {
+  overflow-x: auto;
+  overscroll-behavior: contain;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 常用位点默认启用滚动（无需改 DOM） */
+.layers-list {
+  /* 图层列表本来就有，这里强调一下 */
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.panel-body {
+  /* 如果面板内容会很长，让它自己滚 */
+  max-height: 100%;
+  overflow: auto;
+  min-height: 0;
+}
+
+.tabs,
+.tabs.chips,
+.lt-tabs {
+  /* 标签项太多时可横向滚动 */
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 可选：更细的滚动条（WebKit） */
+.scroll-y::-webkit-scrollbar,
+.scroll-x::-webkit-scrollbar,
+.panel-body::-webkit-scrollbar,
+.layers-list::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-y::-webkit-scrollbar-thumb,
+.scroll-x::-webkit-scrollbar-thumb,
+.panel-body::-webkit-scrollbar-thumb,
+.layers-list::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+}
+.scroll-y::-webkit-scrollbar-thumb:hover,
+.scroll-x::-webkit-scrollbar-thumb:hover,
+.panel-body::-webkit-scrollbar-thumb:hover,
+.layers-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  margin: 10px 0 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  border: 1px solid #e5e7eb; /* 统一浅灰边框 */
+  background: #fff; /* 白底 */
+  color: #5a5959; /* 中性文字 */
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); /* 轻微阴影 */
+}
+
+.hint + .hint {
+  border-top: 1px solid #f0f0f0; /* 多个提示之间加分隔线 */
+  margin-top: 8px;
+}
+
+.hint-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: currentColor; /* 跟随文字 */
+}
+
+.hint-text {
+  flex: 1;
+}
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-icon svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin-right: 6px; /* 图标与文字间距 */
+}

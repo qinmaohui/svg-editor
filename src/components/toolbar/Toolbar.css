@@ -1,0 +1,84 @@
+/* 容器样式 */
+.toolbar-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: transparent;
+  overflow: visible;
+}
+
+/* 工具栏主体 */
+.toolbar {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  background-color: transparent;
+  box-sizing: border-box;
+}
+
+/* 工具容器：内边距决定和边框的距离 */
+.toolbar-tools {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* 按钮之间间距 */
+  padding: 8px; /* 按钮与边框的距离 */
+  margin: 0;
+  box-sizing: border-box;
+  justify-content: flex-start;
+  align-items: center;
+  background-color: transparent;
+}
+
+/* 工具项基类：固定大小 */
+move-tool,
+pen-tool,
+shapes-tool,
+text-tool,
+brush-tool,
+offset-tool {
+  display: block;
+  width: 100%; /* 宽度随容器 */
+  margin: 0;
+  padding: 0;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+
+/* 统一热点区域：保证每个按钮大小相等 */
+.tool-item {
+  width: 56px; /* 固定宽度 */
+  height: 56px; /* 固定高度 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition:
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+  box-sizing: border-box;
+}
+
+.tool-item:hover {
+  background: var(--press-bg) !important;
+  border-color: #cab7fc !important;
+  box-shadow:
+    0 0 0 3px #d5c7fb,
+    0 1px 3px rgba(0, 0, 0, 0.12) !important; /* 底部小阴影 */
+}
+
+.tool-item.active {
+  background: var(--press-bg) !important;
+  border-color: #cab7fc !important;
+  box-shadow:
+    0 0 0 3px #d5c7fb,
+    0 1px 3px rgba(0, 0, 0, 0.12) !important; /* 底部小阴影 */
+}
